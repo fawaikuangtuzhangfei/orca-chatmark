@@ -1,0 +1,45 @@
+{
+  "manifestVersion": 2,
+  "id": "chatmark",
+  "name": "ChatMark · 对话收藏夹",
+  "version": "1.1.0",
+  "description": "收藏单条问答，搜索原文与备注，回看上下文，导出 Markdown。Bookmark Orca replies, search exact passages, revisit context and export Markdown locally.",
+  "license": "MIT",
+  "repository": "https://github.com/fawaikuangtuzhangfei/orca-chatmark",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "ChatMark 收藏夹中的回答摘要、置顶项目和标签"
+  },
+  "screenshots": [{
+    "path": "assets/views.png",
+    "alt": "浅色会话列表与深色收藏详情",
+    "caption": "选取单条消息，查看原文、来源和代码块。画面使用示例数据。"
+  }],
+  "engines": {
+    "orca": ">=1.4.314"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "chatmark",
+        "title": "ChatMark · 对话收藏夹",
+        "icon": {
+          "path": "M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1ZM9 8h6M9 12h4",
+          "mode": "stroke"
+        },
+        "entry": "panel/index.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    }
+  ]
+}

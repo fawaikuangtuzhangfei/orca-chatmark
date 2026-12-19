@@ -1,0 +1,46 @@
+name: Verify ChatMark
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Verify the Mac build of Orca
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          curl -fsSL --retry 3 'https://github.com/stablyai/orca/releases/download/v1.4.314/Orca-1.4.314-arm64-mac.zip' -o orca.zip
+          echo 'cc7b773a66922b78e62acf49e4d41a8a37d052e4d9dadeaab9136fdb6e3c3813  orca.zip' | shasum -a 256 -c -
+          ditto -x -k orca.zip .
+          echo "$RUNNER_TEMP/Orca.app/Contents/Resources/bin" >> "$GITHUB_PATH"
+      - name: Check the plugin using Orca for macOS
+        run: |
+          orca --version
+          orca plugin validate . --json
+          orca plugin inspect . --json
+          orca plugin test . --json
+          orca plugin check . --json
+      - name: Exercise the HTML panel on macOS
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install chromium
+          python tests/panel_ui.py

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatMark · 对话收藏夹</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header id="top">
+    <div class="bar">
+      <div class="brand"><span data-icon="mark"></span>ChatMark</div>
+      <button id="paste" title="手动粘贴一段文字" class="sub"><span data-icon="plus"></span>粘贴收藏</button>
+      <button id="more" aria-label="导入、导出与帮助" title="更多操作" aria-expanded="false" data-icon="more"></button>
+    </div>
+    <div id="menu" hidden>
+      <button id="export-md"><span data-icon="out"></span>导出筛选结果为 Markdown</button>
+      <button id="backup"><span data-icon="download"></span>备份全部收藏为 JSON</button>
+      <button id="restore"><span data-icon="upload"></span>导入 JSON 备份</button>
+      <hr>
+      <button id="help"><span data-icon="help"></span>使用方法与数据说明</button>
+    </div>
+    <nav>
+      <button id="library" aria-pressed="true">收藏夹<span id="count"></span></button>
+      <button id="sessions" aria-pressed="false">从会话收藏</button>
+    </nav>
+  </header>
+  <div id="tools"></div>
+  <main id="content" tabindex="-1"><p class="quiet">正在打开收藏夹…</p></main>
+  <div id="notice" hidden role="status" aria-live="polite"><span></span><button id="action" hidden></button></div>
+  <dialog id="dialog"><h2></h2><p></p><textarea hidden rows="8" readonly aria-label="复制内容"></textarea>
+    <div class="row end"><button id="cancel">取消</button><button id="ok" class="primary">确定</button></div>
+  </dialog>
+  <input type="file" id="file" accept="application/json,.json" hidden>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
